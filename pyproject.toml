@@ -2,7 +2,7 @@
 name = "multi-mcp-agent"
 version = "0.1.0"
 description = "Multi MCP Agent built using LangGraph"
-requires-python = ">=3.11"
+requires-python = ">=3.10.9"
 
 dependencies = [
     "langgraph>=0.6.0",

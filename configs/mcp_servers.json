@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "github": {
+      "description": "GitHub repositories, pull requests and issues",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"]
+    },
+    "jira": {
+      "description": "Jira issue tracking and sprint management",
+      "transport": "stdio",
+      "command": "npx",
+      "args": ["-y", "@atlassian/mcp-server"]
+    }
+  }
+}
