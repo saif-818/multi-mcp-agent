@@ -25,7 +25,7 @@ class Settings(BaseSettings):
     #
     gemini_api_key: str | None = Field(default=None)
 
-    default_model: str = Field(default="gpt-4o", description="Default chat model")
+    default_model: str = Field(default="gemini-2.5-flash", description="Default chat model")
 
     #
     # LangSmith

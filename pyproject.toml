@@ -8,6 +8,7 @@ dependencies = [
     "langgraph>=0.6.0",
     "langchain>=0.3.0",
     "langchain-openai>=0.3.0",
+    "langchain-google-genai>=4.0.0",
 
     "openai>=1.100.0",
 
@@ -35,6 +36,10 @@ test = [
     "pytest-asyncio>=1.1.0",
     "pytest-mock>=3.14.0",
     "coverage>=7.10.0"
+]
+dev = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.0.0"
 ]
 
 [build-system]

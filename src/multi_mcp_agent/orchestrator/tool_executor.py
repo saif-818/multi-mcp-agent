@@ -1,9 +1,8 @@
 import asyncio
 
-from multi_mcp_agent.llm.structured_outputs import ToolPlanningOutput
 from multi_mcp_agent.mcp.wrappers import execute_tool
 from multi_mcp_agent.registry.mcp_registry import MCPRegistry
-from multi_mcp_agent.state.models import MCPToolResult
+from multi_mcp_agent.state.models import ExecutionPlan, MCPToolResult
 
 
 class ToolExecutor:
@@ -51,7 +50,7 @@ class ToolExecutor:
 
     async def execute_plan(
         self,
-        plan: ToolPlanningOutput,
+        plan: ExecutionPlan,
     ) -> list[MCPToolResult]:
 
         tasks = [

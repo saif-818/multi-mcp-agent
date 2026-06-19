@@ -7,12 +7,10 @@ from multi_mcp_agent.config.settings import get_settings
 
 
 def _build_gemini_model(model_name: str) -> BaseChatModel:
-    """
-    Create Gemini chat model instance.
-    """
-
+    settings = get_settings()
     return ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash",
+        model=model_name,
+        google_api_key=settings.gemini_api_key,
         temperature=1.0,
         max_tokens=None,
         timeout=None,
@@ -23,25 +21,12 @@ def _build_gemini_model(model_name: str) -> BaseChatModel:
 def get_chat_model(
     model_name: str | None = None,
 ) -> BaseChatModel:
-    """
-    Create chat model.
-
-    Uses default model if none supplied.
-    """
-
     settings = get_settings()
-
     model_name = model_name or settings.default_model
-
     return _build_gemini_model(model_name=model_name)
 
 
 @lru_cache(maxsize=1)
 def get_default_model() -> BaseChatModel:
-    """
-    Cached default model instance.
-    """
-
     settings = get_settings()
-
     return _build_gemini_model(settings.default_model)
