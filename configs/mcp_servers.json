@@ -4,13 +4,21 @@
       "description": "GitHub repositories, pull requests and issues",
       "transport": "stdio",
       "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-github"]
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": ""
+      }
     },
     "jira": {
       "description": "Jira issue tracking and sprint management",
       "transport": "stdio",
       "command": "npx",
-      "args": ["-y", "@atlassian/mcp-server"]
+      "args": ["-y", "@atlassian/mcp-server"],
+      "env": {
+        "JIRA_URL": "",
+        "JIRA_USERNAME": "",
+        "JIRA_API_TOKEN": ""
+      }
     }
   }
 }
